@@ -200,6 +200,7 @@ async function persistClinicWhatsapp(
 ) {
   const { getWhatsappConfig } = await import("@/lib/whatsapp/config");
   const wa = getWhatsappConfig();
+  if (!wa.configured) return row;
   if (row.wa_token === wa.token && row.wa_phone_id === wa.phoneId) return row;
   const updated = await sql<BizRow>`
     update businesses set wa_token = ${wa.token}, wa_phone_id = ${wa.phoneId}
