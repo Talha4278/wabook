@@ -189,6 +189,7 @@ async function seedIfEmpty(sql, userId) {
 async function persistClinicWhatsapp(sql, row) {
 	const { getWhatsappConfig } = await import("./config-COO7Pf6s.mjs");
 	const wa = getWhatsappConfig();
+	if (!wa.configured) return row;
 	if (row.wa_token === wa.token && row.wa_phone_id === wa.phoneId) return row;
 	return (await sql`
     update businesses set wa_token = ${wa.token}, wa_phone_id = ${wa.phoneId}
